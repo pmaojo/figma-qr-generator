@@ -1,5 +1,7 @@
 # QR Studio — Free Open Source QR Generator for Figma
 
+![QR Studio — Free Vector QR Generator for Figma](assets/cover-1920x960.png)
+
 A minimalist, Figma-native **100% vector QR code generator** built for Figma, FigJam, and Figma Slides. Completely offline, zero tracking, MIT licensed.
 
 ## Features

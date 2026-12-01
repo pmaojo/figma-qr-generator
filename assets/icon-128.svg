@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="22" y1="22" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#0D99FF"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="26.5" stroke="url(#stroke)" stroke-width="3"/>
+
+  <!-- Top-left finder -->
+  <rect x="24" y="24" width="32" height="32" rx="9" stroke="#FFFFFF" stroke-width="7"/>
+  <rect x="35" y="35" width="10" height="10" rx="3" fill="url(#accent)"/>
+
+  <!-- Top-right finder -->
+  <rect x="72" y="24" width="32" height="32" rx="9" stroke="#FFFFFF" stroke-width="7"/>
+  <rect x="83" y="35" width="10" height="10" rx="3" fill="#FFFFFF"/>
+
+  <!-- Bottom-left finder -->
+  <rect x="24" y="72" width="32" height="32" rx="9" stroke="#FFFFFF" stroke-width="7"/>
+  <rect x="35" y="83" width="10" height="10" rx="3" fill="#FFFFFF"/>
+
+  <!-- Fluid stylized modules bottom-right -->
+  <rect x="70" y="70" width="14" height="14" rx="7" fill="url(#accent)"/>
+  <rect x="91" y="70" width="14" height="14" rx="5" fill="#FFFFFF"/>
+  <rect x="70" y="91" width="14" height="14" rx="5" fill="#FFFFFF"/>
+  <rect x="91" y="91" width="14" height="14" rx="7" fill="url(#accent)"/>
+</svg>
