@@ -1,0 +1,43 @@
+{
+  "name": "figma-qr-generator",
+  "version": "1.0.0",
+  "description": "Free, open-source vector QR code generator plugin for Figma with custom module styles, gradients, and logos.",
+  "author": "Pelayo Maojo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pmaojo/figma-qr-generator.git"
+  },
+  "homepage": "https://github.com/pmaojo/figma-qr-generator#readme",
+  "bugs": {
+    "url": "https://github.com/pmaojo/figma-qr-generator/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:plugin && npm run build:ui",
+    "build:ui": "vite build",
+    "build:plugin": "esbuild src/plugin/code.ts --bundle --outfile=dist/code.js --target=es2017",
+    "watch:plugin": "esbuild src/plugin/code.ts --bundle --outfile=dist/code.js --target=es2017 --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.109.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vite-plugin-singlefile": "^2.0.3",
+    "vitest": "^2.1.8"
+  }
+}
