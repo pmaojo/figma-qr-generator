@@ -100,6 +100,10 @@ export const App: React.FC = () => {
   });
   const [standaloneTheme, setStandaloneTheme] = useState<'light' | 'dark'>('light');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const shellRef = useRef<HTMLDivElement | null>(null);
+  const controlsRef = useRef<HTMLDivElement | null>(null);
+  const controlsInnerRef = useRef<HTMLDivElement | null>(null);
+  const lastHeightRef = useRef<number>(0);
   const inFigma = useMemo(() => isRunningInFigma(), []);
 
   useEffect(() => {
@@ -108,6 +112,42 @@ export const App: React.FC = () => {
       document.documentElement.setAttribute('data-theme', standaloneTheme);
     }
   }, [inFigma, standaloneTheme]);
+
+  // Auto-resize Figma plugin window to fit active tab with zero scroll
+  useEffect(() => {
+    if (!inFigma) return;
+    const measureAndResize = () => {
+      const shell = shellRef.current;
+      const controls = controlsRef.current;
+      const inner = controlsInnerRef.current;
+      if (!shell || !controls || !inner) return;
+      const chromeHeight = shell.clientHeight - controls.clientHeight;
+      const styles = window.getComputedStyle(controls);
+      const padY = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+      const neededHeight = Math.ceil(chromeHeight + inner.offsetHeight + padY);
+      if (Math.abs(neededHeight - lastHeightRef.current) > 1) {
+        lastHeightRef.current = neededHeight;
+        postToPlugin({ type: 'resize', height: neededHeight });
+      }
+    };
+
+    const raf = requestAnimationFrame(measureAndResize);
+    const ro = new ResizeObserver(measureAndResize);
+    if (controlsInnerRef.current) ro.observe(controlsInnerRef.current);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [
+    inFigma,
+    activeTab,
+    config.contentType,
+    config.colorMode,
+    config.customCornerColor,
+    config.transparentBg,
+    config.logo,
+    selection.canUpdateQr,
+  ]);
 
   useEffect(() => {
     if (!inFigma) return;
@@ -271,7 +311,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" ref={shellRef}>
       {/* Live Preview Stage */}
       <div className="preview-stage">
         <div className="preview-meta">
@@ -391,7 +431,8 @@ export const App: React.FC = () => {
       </div>
 
       {/* Controls Body */}
-      <div className="controls-body">
+      <div className="controls-body" ref={controlsRef}>
+        <div className="controls-inner" ref={controlsInnerRef}>
         {activeTab === 'content' && (
           <>
             <div className="section">
@@ -1056,6 +1097,7 @@ export const App: React.FC = () => {
             )}
           </>
         )}
+        </div>
       </div>
 
       {/* Sticky Action Footer */}

@@ -114,6 +114,7 @@ export type UIMessage =
     }
   | { type: 'import-selected-logo' }
   | { type: 'request-selection' }
+  | { type: 'resize'; height: number }
   | { type: 'notify'; message: string };
 
 export type PluginMessage =

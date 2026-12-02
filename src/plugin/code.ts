@@ -242,6 +242,12 @@ figma.ui.onmessage = async (msg: UIMessage) => {
       break;
     }
 
+    case 'resize': {
+      const clamped = Math.min(Math.max(Math.ceil(msg.height), 440), 820);
+      figma.ui.resize(368, clamped);
+      break;
+    }
+
     case 'notify': {
       figma.notify(msg.message);
       break;
